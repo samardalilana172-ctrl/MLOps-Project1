@@ -1,0 +1,50 @@
+name: llm-serving-check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "deploy/llm/**"
+      - "deploy/argocd/llm-application.yaml"
+      - "scripts/benchmark_llm.py"
+      - "tests/test_llm_benchmark.py"
+      - ".github/workflows/llm-serving-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Render Kubernetes manifests
+        run: kubectl kustomize deploy/llm/base > /dev/null
+      - name: Test benchmark helpers
+        run: python3 -m unittest discover -s tests -p test_llm_benchmark.py
+      - name: Smoke test CPU server image
+        timeout-minutes: 12
+        run: |
+          IMAGE='alpine/ollama:0.40.21@sha256:c42df91bffe26786b94bbe28a88e8c533f1d64da90773bbcee5c1d61a5f1b088'
+          docker run -d --name ollama-smoke --read-only --user 1000:1000 \
+            --tmpfs /tmp:rw,mode=1777 -e HOME=/tmp -e OLLAMA_MODELS=/tmp/models \
+            -p 127.0.0.1:11434:11434 "$IMAGE"
+          trap 'docker rm -f ollama-smoke >/dev/null 2>&1 || true' EXIT
+          ready=false
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then
+              docker exec ollama-smoke ollama list
+              ready=true
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" != true ]; then
+            docker logs ollama-smoke
+            exit 1
+          fi
+          docker exec ollama-smoke ollama pull qwen2.5:0.5b
+          curl -fsS http://127.0.0.1:11434/api/generate \
+            -H 'Content-Type: application/json' \
+            -d '{"model":"qwen2.5:0.5b","prompt":"Say hello.","stream":false,"options":{"num_predict":8}}' \
+            | python3 -c 'import json,sys; r=json.load(sys.stdin); assert r.get("done") and r.get("response")'

@@ -1,0 +1,188 @@
+{
+  "settings": {
+    "temperature": 0,
+    "num_predict": 64,
+    "num_ctx": 2048,
+    "stream": false
+  },
+  "results": [
+    {
+      "model": "qwen2.5:1.5b",
+      "first_request_seconds": 5.3,
+      "median_latency_seconds": 4.5024999999999995,
+      "keyword_match_by_language": {
+        "en": 3,
+        "ar": 2
+      },
+      "cases_per_language": 3,
+      "cases": [
+        {
+          "answer": "4",
+          "latency_seconds": 1.616,
+          "output_tokens": 2,
+          "tokens_per_second": 9.299,
+          "language": "en",
+          "prompt": "Reply with the number only: what is 2 + 2?",
+          "expected_any": [
+            "4",
+            "four"
+          ],
+          "keyword_match": true
+        },
+        {
+          "answer": "4",
+          "latency_seconds": 2.182,
+          "output_tokens": 2,
+          "tokens_per_second": 6.873,
+          "language": "ar",
+          "prompt": "أجب بالرقم فقط: ما ناتج ٢ + ٢؟",
+          "expected_any": [
+            "4",
+            "٤",
+            "أربعة"
+          ],
+          "keyword_match": true
+        },
+        {
+          "answer": "The endpoint that returns a prediction is /predict.",
+          "latency_seconds": 3.901,
+          "output_tokens": 11,
+          "tokens_per_second": 4.23,
+          "language": "en",
+          "prompt": "The API has /health and /predict. Which endpoint returns a prediction?",
+          "expected_any": [
+            "/predict"
+          ],
+          "keyword_match": true
+        },
+        {
+          "answer": "في ظل وجود مسارين فيواجهة الخدمة: /health و /predict، فإن المسار الذي يعيد التنبؤ هو /predict.",
+          "latency_seconds": 10.311,
+          "output_tokens": 35,
+          "tokens_per_second": 4.074,
+          "language": "ar",
+          "prompt": "واجهة الخدمة فيها /health و /predict. أي مسار يعيد التنبؤ؟",
+          "expected_any": [
+            "/predict"
+          ],
+          "keyword_match": true
+        },
+        {
+          "answer": "The label that means non-cancerous is \"Benign\".",
+          "latency_seconds": 5.104,
+          "output_tokens": 14,
+          "tokens_per_second": 4.115,
+          "language": "en",
+          "prompt": "The model labels are Malignant and Benign. Which label means non-cancerous?",
+          "expected_any": [
+            "benign",
+            "حميد"
+          ],
+          "keyword_match": true
+        },
+        {
+          "answer": "في سياق تصنيف الأورام، كلمة \"Benign\" تُترجم إلى العربية كـ \" benigno\" أو \" benign\".",
+          "latency_seconds": 8.984,
+          "output_tokens": 30,
+          "tokens_per_second": 3.896,
+          "language": "ar",
+          "prompt": "ترجمي كلمة Benign إلى العربية في سياق تصنيف الأورام.",
+          "expected_any": [
+            "حميد",
+            "حميدة"
+          ],
+          "keyword_match": false
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "first_request_seconds": 11.825,
+      "median_latency_seconds": 8.0505,
+      "keyword_match_by_language": {
+        "en": 3,
+        "ar": 2
+      },
+      "cases_per_language": 3,
+      "cases": [
+        {
+          "answer": "4",
+          "latency_seconds": 3.288,
+          "output_tokens": 2,
+          "tokens_per_second": 3.9,
+          "language": "en",
+          "prompt": "Reply with the number only: what is 2 + 2?",
+          "expected_any": [
+            "4",
+            "four"
+          ],
+          "keyword_match": true
+        },
+        {
+          "answer": "4",
+          "latency_seconds": 3.686,
+          "output_tokens": 2,
+          "tokens_per_second": 4.001,
+          "language": "ar",
+          "prompt": "أجب بالرقم فقط: ما ناتج ٢ + ٢؟",
+          "expected_any": [
+            "4",
+            "٤",
+            "أربعة"
+          ],
+          "keyword_match": true
+        },
+        {
+          "answer": "The endpoint that returns a prediction is `/predict`.",
+          "latency_seconds": 7.499,
+          "output_tokens": 11,
+          "tokens_per_second": 2.454,
+          "language": "en",
+          "prompt": "The API has /health and /predict. Which endpoint returns a prediction?",
+          "expected_any": [
+            "/predict"
+          ],
+          "keyword_match": true
+        },
+        {
+          "answer": "في معظم الأنظمة، المسار الذي يعيد التنبؤ هو /predict. هذا المسار هو الذي يستخدم لتقديم طلبات التنبؤ أو التوقع من النظام. إذا كنت تواجه صعوبة في تحديد المسار، فربما عليك التحقق من خريطة",
+          "latency_seconds": 33.906,
+          "output_tokens": 64,
+          "tokens_per_second": 2.098,
+          "language": "ar",
+          "prompt": "واجهة الخدمة فيها /health و /predict. أي مسار يعيد التنبؤ؟",
+          "expected_any": [
+            "/predict"
+          ],
+          "keyword_match": true
+        },
+        {
+          "answer": "The label \"Benign\" means non-cancerous.",
+          "latency_seconds": 8.602,
+          "output_tokens": 13,
+          "tokens_per_second": 2.496,
+          "language": "en",
+          "prompt": "The model labels are Malignant and Benign. Which label means non-cancerous?",
+          "expected_any": [
+            "benign",
+            "حميد"
+          ],
+          "keyword_match": true
+        },
+        {
+          "answer": "في سياق تصنيف الأورام، كلمة \"Benign\" تترجم إلى العربية كـ \"غير سرطانية\".",
+          "latency_seconds": 15.891,
+          "output_tokens": 28,
+          "tokens_per_second": 2.188,
+          "language": "ar",
+          "prompt": "ترجمي كلمة Benign إلى العربية في سياق تصنيف الأورام.",
+          "expected_any": [
+            "حميد",
+            "حميدة"
+          ],
+          "keyword_match": false
+        }
+      ]
+    }
+  ]
+}
